@@ -142,9 +142,6 @@ Vendor documentation was used to understand representative command patterns, not
 - Cisco IOS standard/extended ACL overview: https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-access-list-ov-0.pdf
 - Huawei SNMP management overview: https://info.support.huawei.com/DpinfoAppDoc/pro_erp_slice001/doc/qrcode/01076363/en/en-us_topic_0000001443636130.html
 
-## Portfolio caption (only after you run, understand and validate the project)
-
-**Network Security & Compliance Auditor | Python, HTML/CSS/JavaScript**
 
 Built a read-only prototype assessing 11 configuration controls across synthetic Huawei VRP and Cisco IOS-style samples, with evidence-based findings, explicit unknown handling, pass rate/coverage, before/after comparison and prioritized remediation reports. Implemented automated unit and API tests.
 
