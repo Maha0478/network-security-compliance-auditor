@@ -1,0 +1,170 @@
+{
+  "vendor": "huawei",
+  "baseline": "NETSEC-DEMO-0.2",
+  "score": 25.0,
+  "coverage": 80.0,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 6,
+    "UNKNOWN": 2,
+    "N/A": 1
+  },
+  "recognized_vty_sections": 2,
+  "findings": [
+    {
+      "id": "MGMT-01",
+      "title": "VTY transport restricted to SSH",
+      "category": "Management access",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "explanation": "Explicit deviation in: user-interface vty 0 4.",
+      "evidence": [
+        "L12: user-interface vty 0 4",
+        "L14: protocol inbound all",
+        "L17: user-interface vty 5 9",
+        "L19: protocol inbound ssh"
+      ],
+      "remediation": "Allow SSH only on active VTY ranges. Verify the management path before changing access.",
+      "reference": "Encrypted management transport; vendor syntax varies."
+    },
+    {
+      "id": "MGMT-02",
+      "title": "Named authentication on VTY",
+      "category": "Management access",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "explanation": "Explicit deviation in: user-interface vty 0 4.",
+      "evidence": [
+        "L12: user-interface vty 0 4",
+        "L13: authentication-mode password",
+        "L17: user-interface vty 5 9",
+        "L18: authentication-mode aaa"
+      ],
+      "remediation": "Use AAA or supported named/local authentication; validate backend availability and least privilege.",
+      "reference": "Authentication configuration (not authentication effectiveness)."
+    },
+    {
+      "id": "MGMT-03",
+      "title": "Inbound VTY ACL reference",
+      "category": "Management access",
+      "severity": "HIGH",
+      "status": "UNKNOWN",
+      "explanation": "Required declaration not observed in: user-interface vty 0 4.",
+      "evidence": [
+        "L12: user-interface vty 0 4",
+        "L17: user-interface vty 5 9",
+        "L20: acl 2000 inbound"
+      ],
+      "remediation": "Bind a suitable inbound management ACL and separately review whether it restricts sources correctly.",
+      "reference": "Management-plane access restriction; ACL contents are not evaluated."
+    },
+    {
+      "id": "MGMT-07",
+      "title": "Inbound VTY ACL has no unrestricted source permit",
+      "category": "Management access",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "explanation": "Unrestricted source permit declared in: user-interface vty 5 9 -> ACL 2000. A shadowed rule may still be a policy deviation; effective reachability is not tested. Insufficient evidence in other VTY sections.",
+      "evidence": [
+        "L12: user-interface vty 0 4",
+        "L17: user-interface vty 5 9",
+        "L20: acl 2000 inbound",
+        "L9: acl number 2000",
+        "L10: rule 5 permit source any"
+      ],
+      "remediation": "Review the bound ACL with an approved management-source list; remove unrestricted source permits only after access validation and rollback planning. Check rule order and the operational configuration.",
+      "reference": "Textual IPv4 basic/standard ACL check only; not an effective reachability analysis or vendor certification."
+    },
+    {
+      "id": "MGMT-04",
+      "title": "VTY idle timeout (1–10 min)",
+      "category": "Management access",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "explanation": "Explicit deviation in: user-interface vty 0 4.",
+      "evidence": [
+        "L12: user-interface vty 0 4",
+        "L15: idle-timeout 0 0",
+        "L17: user-interface vty 5 9",
+        "L21: idle-timeout 5 0"
+      ],
+      "remediation": "Set an explicit positive idle timeout at or below ten minutes, subject to the organization’s approved policy.",
+      "reference": "Illustrative local policy threshold, not a universal standard."
+    },
+    {
+      "id": "MGMT-05",
+      "title": "Plain HTTP management explicitly disabled",
+      "category": "Management access",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "explanation": "Plain HTTP management enabled explicitly.",
+      "evidence": [
+        "L5: http server enable"
+      ],
+      "remediation": "Disable plaintext HTTP management; verify required HTTPS or CLI access and restrict sources.",
+      "reference": "Explicit HTTP server configuration only; no runtime validation."
+    },
+    {
+      "id": "OBS-01",
+      "title": "Remote logging destination configured",
+      "category": "Monitoring",
+      "severity": "MEDIUM",
+      "status": "PASS",
+      "explanation": "Remote log destination declared; delivery not verified.",
+      "evidence": [
+        "L7: info-center loghost 192.0.2.50"
+      ],
+      "remediation": "Configure an approved remote log collector and verify delivery, timestamps, protection and retention.",
+      "reference": "Destination configuration only; delivery is not tested."
+    },
+    {
+      "id": "OBS-02",
+      "title": "NTP server configured",
+      "category": "Monitoring",
+      "severity": "MEDIUM",
+      "status": "UNKNOWN",
+      "explanation": "NTP server not observed.",
+      "evidence": [],
+      "remediation": "Configure approved time sources; verify synchronization and authentication where supported.",
+      "reference": "Server configuration only; synchronization is not tested."
+    },
+    {
+      "id": "MGMT-06",
+      "title": "No explicit legacy SNMP version",
+      "category": "Management access",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "explanation": "Legacy SNMP version or community declaration observed.",
+      "evidence": [
+        "L6: snmp-agent sys-info version v2c v3"
+      ],
+      "remediation": "Prefer SNMPv3 with authentication and privacy; remove legacy communities/versions after migration testing.",
+      "reference": "Recognized version declarations only; SNMPv3 auth/privacy not verified."
+    },
+    {
+      "id": "VRP-01",
+      "title": "STelnet server enablement declared",
+      "category": "Management access",
+      "severity": "MEDIUM",
+      "status": "PASS",
+      "explanation": "STelnet service explicitly enabled.",
+      "evidence": [
+        "L4: stelnet server enable"
+      ],
+      "remediation": "If remote CLI access is required by policy, configure the supported SSH/STelnet service safely; otherwise document an exception.",
+      "reference": "Demo baseline expects SSH remote administration; syntax is model dependent."
+    },
+    {
+      "id": "IOS-01",
+      "title": "SSH version 2 explicitly selected",
+      "category": "Management access",
+      "severity": "MEDIUM",
+      "status": "N/A",
+      "explanation": "This rule applies to a different vendor.",
+      "evidence": [],
+      "remediation": "Require SSHv2 where supported and confirm the running version with operational verification.",
+      "reference": "Explicit IOS version selection only; newer platforms may enforce it implicitly."
+    }
+  ],
+  "scope": "Static evidence from supplied text only; no live verification or certification. Unknown means insufficient evidence, not pass."
+}

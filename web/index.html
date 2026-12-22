@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetSec Auditor</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark" aria-hidden="true">N</span><div><strong>NetSec Auditor</strong><small>Network configuration assessment</small></div></div><div class="local"><span class="dot"></span> Local · read-only</div></header>
+<main>
+<div class="intro"><div><h1>Configuration audit</h1><p>Review management-plane and monitoring controls in Huawei VRP and Cisco IOS-style configuration snapshots.</p></div><span class="baseline">NETSEC-DEMO 0.2</span></div>
+<div class="workspace">
+<section class="panel source" aria-labelledby="source-heading">
+<div class="panel-heading"><h2 id="source-heading">Configuration source</h2><span class="step">Input</span></div>
+<label for="vendor">Platform</label>
+<select id="vendor"><option value="auto">Auto detect</option><option value="huawei">Huawei VRP</option><option value="cisco">Cisco IOS</option></select>
+<label for="example">Demonstration samples</label>
+<select id="example"><option value="">Choose a synthetic configuration…</option><option value="huawei_weak">Huawei VRP · weak</option><option value="huawei_hardened">Huawei VRP · hardened</option><option value="cisco_weak">Cisco IOS · weak</option><option value="cisco_hardened">Cisco IOS · hardened</option></select>
+<label class="file-label" for="file">Or import .cfg / .txt <span>Browse</span></label>
+<input id="file" type="file" accept=".cfg,.txt,.conf,text/plain">
+<label for="config">Configuration text</label>
+<textarea id="config" spellcheck="false" placeholder="Paste an authorized, sanitized configuration snapshot here."></textarea>
+<div class="source-actions"><span id="input-count">0 lines</span><button id="clear" class="secondary">Clear</button></div>
+<button class="primary" id="run">Analyze configuration <span aria-hidden="true">→</span></button>
+<p class="hint">No SSH, scans, external calls or configuration changes. Use synthetic or sanitized authorized files.</p>
+<p class="status" id="notice" role="status" aria-live="polite"></p>
+</section>
+<section class="results">
+<div class="summary-head"><div><h2>Audit overview</h2><p id="scope-label">Awaiting configuration</p></div><div class="download"><button id="export-csv" disabled>CSV</button><button id="export-json" disabled>JSON</button><button id="export-pdf" disabled>PDF</button></div></div>
+<div class="metrics">
+<div class="metric score"><span>Assessed pass rate</span><div class="metric-value" id="score">—</div><div class="track"><div id="score-bar"></div></div><small>PASS / (PASS + FAIL)</small></div>
+<div class="metric"><span>Evidence coverage</span><div class="metric-value" id="coverage">—</div><div class="track"><div id="coverage-bar"></div></div><small>Assessed / applicable controls</small></div>
+<div class="metric"><span>High-severity deviations</span><div class="metric-value red" id="high">—</div><small>Prioritize review</small></div>
+</div>
+<div class="counts"><div><i class="legend pass"></i><span>Pass</span><strong id="pass">—</strong></div><div><i class="legend fail"></i><span>Fail</span><strong id="fail">—</strong></div><div><i class="legend unknown"></i><span>Unknown</span><strong id="unknown">—</strong></div><div><i class="legend na"></i><span>N/A</span><strong id="na">—</strong></div></div>
+<section class="panel findings">
+<div class="panel-heading"><div><h2>Control findings</h2><p>Evidence, risk and suggested remediation</p></div><select id="filter" aria-label="Filter status"><option value="all">All statuses</option><option>FAIL</option><option>UNKNOWN</option><option>PASS</option><option>N/A</option></select></div>
+<div id="empty" class="empty"><div class="empty-icon">◎</div><strong>No assessment yet</strong><p>Load a demonstration configuration to explore the findings.</p></div>
+<div id="findings" aria-live="polite"></div>
+</section>
+
+<section class="panel plan-panel" aria-labelledby="plan-heading">
+  <div class="panel-heading"><div><h2 id="plan-heading">Remediation plan</h2><p>Prioritized actions from failures and missing evidence</p></div><button id="export-plan" class="secondary" disabled>Export plan CSV</button></div>
+  <div id="plan-list" class="action-list"><p class="hint">Analyze a configuration to generate actions.</p></div>
+</section>
+<section class="panel compare-panel" aria-labelledby="compare-heading">
+  <div class="panel-heading"><div><h2 id="compare-heading">Before / after comparison</h2><p>Compare the current audited snapshot with a previous snapshot of the same device and scope.</p></div></div>
+  <label for="before-example">Previous sample</label>
+  <select id="before-example"><option value="">Choose an earlier sample…</option><option value="huawei_weak">Huawei VRP · weak</option><option value="huawei_hardened">Huawei VRP · hardened</option><option value="cisco_weak">Cisco IOS · weak</option><option value="cisco_hardened">Cisco IOS · hardened</option></select>
+  <label for="before-config">Previous configuration text</label><textarea id="before-config" spellcheck="false" placeholder="Load or paste a previous configuration snapshot."></textarea>
+  <button id="compare-run" class="primary" disabled>Compare with current audit <span aria-hidden="true">→</span></button>
+  <p class="status" id="compare-notice" role="status"></p>
+  <div id="comparison-result" aria-live="polite"></div>
+</section>
+<p class="disclaimer">Static evidence only. Unknown means insufficient evidence, not compliance. Verify effective runtime settings, ACL contents and vendor/version-specific behavior before remediation. This demonstration is not an ISO/DNSSI certification.</p>
+</section>
+</div>
+</main>
+<footer>NetSec Auditor · Read-only configuration review · Demo baseline</footer>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+  "vendor": "huawei",
+  "baseline": "NETSEC-DEMO-0.2",
+  "before": {
+    "score": 25.0,
+    "coverage": 80.0,
+    "counts": {
+      "PASS": 2,
+      "FAIL": 6,
+      "UNKNOWN": 2,
+      "N/A": 1
+    },
+    "recognized_vty_sections": 2
+  },
+  "after": {
+    "score": 100.0,
+    "coverage": 100.0,
+    "counts": {
+      "PASS": 10,
+      "FAIL": 0,
+      "UNKNOWN": 0,
+      "N/A": 1
+    },
+    "recognized_vty_sections": 2
+  },
+  "changes": [
+    {
+      "id": "MGMT-01",
+      "title": "VTY transport restricted to SSH",
+      "severity": "HIGH",
+      "before": "FAIL",
+      "after": "PASS",
+      "classification": "RESOLVED",
+      "before_evidence": [
+        "L12: user-interface vty 0 4",
+        "L14: protocol inbound all",
+        "L17: user-interface vty 5 9",
+        "L19: protocol inbound ssh"
+      ],
+      "after_evidence": [
+        "L14: user-interface vty 0 4",
+        "L16: protocol inbound ssh",
+        "L20: user-interface vty 5 9",
+        "L22: protocol inbound ssh"
+      ]
+    },
+    {
+      "id": "MGMT-02",
+      "title": "Named authentication on VTY",
+      "severity": "HIGH",
+      "before": "FAIL",
+      "after": "PASS",
+      "classification": "RESOLVED",
+      "before_evidence": [
+        "L12: user-interface vty 0 4",
+        "L13: authentication-mode password",
+        "L17: user-interface vty 5 9",
+        "L18: authentication-mode aaa"
+      ],
+      "after_evidence": [
+        "L14: user-interface vty 0 4",
+        "L15: authentication-mode aaa",
+        "L20: user-interface vty 5 9",
+        "L21: authentication-mode aaa"
+      ]
+    },
+    {
+      "id": "MGMT-03",
+      "title": "Inbound VTY ACL reference",
+      "severity": "HIGH",
+      "before": "UNKNOWN",
+      "after": "PASS",
+      "classification": "EVIDENCE_GAINED",
+      "before_evidence": [
+        "L12: user-interface vty 0 4",
+        "L17: user-interface vty 5 9",
+        "L20: acl 2000 inbound"
+      ],
+      "after_evidence": [
+        "L14: user-interface vty 0 4",
+        "L17: acl 2000 inbound",
+        "L20: user-interface vty 5 9",
+        "L23: acl 2000 inbound"
+      ]
+    },
+    {
+      "id": "MGMT-07",
+      "title": "Inbound VTY ACL has no unrestricted source permit",
+      "severity": "HIGH",
+      "before": "FAIL",
+      "after": "PASS",
+      "classification": "RESOLVED",
+      "before_evidence": [
+        "L12: user-interface vty 0 4",
+        "L17: user-interface vty 5 9",
+        "L20: acl 2000 inbound",
+        "L9: acl number 2000",
+        "L10: rule 5 permit source any"
+      ],
+      "after_evidence": [
+        "L14: user-interface vty 0 4",
+        "L17: acl 2000 inbound",
+        "L10: acl number 2000",
+        "L11: rule 5 permit source 192.0.2.10 0",
+        "L12: rule 10 deny",
+        "L20: user-interface vty 5 9",
+        "L23: acl 2000 inbound"
+      ]
+    },
+    {
+      "id": "MGMT-04",
+      "title": "VTY idle timeout (1–10 min)",
+      "severity": "MEDIUM",
+      "before": "FAIL",
+      "after": "PASS",
+      "classification": "RESOLVED",
+      "before_evidence": [
+        "L12: user-interface vty 0 4",
+        "L15: idle-timeout 0 0",
+        "L17: user-interface vty 5 9",
+        "L21: idle-timeout 5 0"
+      ],
+      "after_evidence": [
+        "L14: user-interface vty 0 4",
+        "L18: idle-timeout 5 0",
+        "L20: user-interface vty 5 9",
+        "L24: idle-timeout 5 0"
+      ]
+    },
+    {
+      "id": "MGMT-05",
+      "title": "Plain HTTP management explicitly disabled",
+      "severity": "MEDIUM",
+      "before": "FAIL",
+      "after": "PASS",
+      "classification": "RESOLVED",
+      "before_evidence": [
+        "L5: http server enable"
+      ],
+      "after_evidence": [
+        "L5: undo http server enable"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "title": "NTP server configured",
+      "severity": "MEDIUM",
+      "before": "UNKNOWN",
+      "after": "PASS",
+      "classification": "EVIDENCE_GAINED",
+      "before_evidence": [],
+      "after_evidence": [
+        "L8: ntp-service unicast-server 192.0.2.60"
+      ]
+    },
+    {
+      "id": "MGMT-06",
+      "title": "No explicit legacy SNMP version",
+      "severity": "HIGH",
+      "before": "FAIL",
+      "after": "PASS",
+      "classification": "RESOLVED",
+      "before_evidence": [
+        "L6: snmp-agent sys-info version v2c v3"
+      ],
+      "after_evidence": [
+        "L6: snmp-agent sys-info version v3"
+      ]
+    }
+  ],
+  "resolved": 6,
+  "regressed": 0,
+  "scope": "Status comparison for snapshots supplied by the user; confirm they represent the same device/scope. Changes in UNKNOWN or N/A do not prove remediation/regression.",
+  "plan": []
+}

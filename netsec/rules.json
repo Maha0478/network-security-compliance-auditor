@@ -1,0 +1,143 @@
+[
+  {
+    "id": "MGMT-01",
+    "title": "VTY transport restricted to SSH",
+    "severity": "HIGH",
+    "category": "Management access",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "transport",
+    "remediation": "Allow SSH only on active VTY ranges. Verify the management path before changing access.",
+    "reference": "Encrypted management transport; vendor syntax varies."
+  },
+  {
+    "id": "MGMT-02",
+    "title": "Named authentication on VTY",
+    "severity": "HIGH",
+    "category": "Management access",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "authentication",
+    "remediation": "Use AAA or supported named/local authentication; validate backend availability and least privilege.",
+    "reference": "Authentication configuration (not authentication effectiveness)."
+  },
+  {
+    "id": "MGMT-03",
+    "title": "Inbound VTY ACL reference",
+    "severity": "HIGH",
+    "category": "Management access",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "acl",
+    "remediation": "Bind a suitable inbound management ACL and separately review whether it restricts sources correctly.",
+    "reference": "Management-plane access restriction; ACL contents are not evaluated."
+  },
+  {
+    "id": "MGMT-07",
+    "title": "Inbound VTY ACL has no unrestricted source permit",
+    "severity": "HIGH",
+    "category": "Management access",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "acl_content",
+    "remediation": "Review the bound ACL with an approved management-source list; remove unrestricted source permits only after access validation and rollback planning. Check rule order and the operational configuration.",
+    "reference": "Textual IPv4 basic/standard ACL check only; not an effective reachability analysis or vendor certification."
+  },
+  {
+    "id": "MGMT-04",
+    "title": "VTY idle timeout (1–10 min)",
+    "severity": "MEDIUM",
+    "category": "Management access",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "timeout",
+    "remediation": "Set an explicit positive idle timeout at or below ten minutes, subject to the organization’s approved policy.",
+    "reference": "Illustrative local policy threshold, not a universal standard."
+  },
+  {
+    "id": "MGMT-05",
+    "title": "Plain HTTP management explicitly disabled",
+    "severity": "MEDIUM",
+    "category": "Management access",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "http",
+    "remediation": "Disable plaintext HTTP management; verify required HTTPS or CLI access and restrict sources.",
+    "reference": "Explicit HTTP server configuration only; no runtime validation."
+  },
+  {
+    "id": "OBS-01",
+    "title": "Remote logging destination configured",
+    "severity": "MEDIUM",
+    "category": "Monitoring",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "logging",
+    "remediation": "Configure an approved remote log collector and verify delivery, timestamps, protection and retention.",
+    "reference": "Destination configuration only; delivery is not tested."
+  },
+  {
+    "id": "OBS-02",
+    "title": "NTP server configured",
+    "severity": "MEDIUM",
+    "category": "Monitoring",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "ntp",
+    "remediation": "Configure approved time sources; verify synchronization and authentication where supported.",
+    "reference": "Server configuration only; synchronization is not tested."
+  },
+  {
+    "id": "MGMT-06",
+    "title": "No explicit legacy SNMP version",
+    "severity": "HIGH",
+    "category": "Management access",
+    "vendors": [
+      "huawei",
+      "cisco"
+    ],
+    "evaluator": "snmp",
+    "remediation": "Prefer SNMPv3 with authentication and privacy; remove legacy communities/versions after migration testing.",
+    "reference": "Recognized version declarations only; SNMPv3 auth/privacy not verified."
+  },
+  {
+    "id": "VRP-01",
+    "title": "STelnet server enablement declared",
+    "severity": "MEDIUM",
+    "category": "Management access",
+    "vendors": [
+      "huawei"
+    ],
+    "evaluator": "ssh_server",
+    "remediation": "If remote CLI access is required by policy, configure the supported SSH/STelnet service safely; otherwise document an exception.",
+    "reference": "Demo baseline expects SSH remote administration; syntax is model dependent."
+  },
+  {
+    "id": "IOS-01",
+    "title": "SSH version 2 explicitly selected",
+    "severity": "MEDIUM",
+    "category": "Management access",
+    "vendors": [
+      "cisco"
+    ],
+    "evaluator": "ssh_version",
+    "remediation": "Require SSHv2 where supported and confirm the running version with operational verification.",
+    "reference": "Explicit IOS version selection only; newer platforms may enforce it implicitly."
+  }
+]
